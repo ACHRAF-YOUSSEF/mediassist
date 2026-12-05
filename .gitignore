@@ -1,0 +1,114 @@
+# ==============================================================================
+# MediAssist Monorepo (.gitignore)
+# Covers FastAPI Backend (Python / uv) + Flutter Frontend + SonarQube + IDEs
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Environment & Secrets
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+
+# ------------------------------------------------------------------------------
+# Databases & Local Runtime State
+# ------------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+mediassist_rec_*
+
+# ------------------------------------------------------------------------------
+# Python / FastAPI Backend
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+pip-wheel-metadata/
+dist/
+build/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing, Linting & Coverage (Python & SonarQube)
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.scannerwork/
+.sonarqube/
+
+# AI / ML Weights & Large Data Artifacts (root or backend only — never lib/**/models/)
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+/models/
+/checkpoints/
+/backend/models/
+/backend/checkpoints/
+
+# ------------------------------------------------------------------------------
+# Flutter / Dart Frontend
+# ------------------------------------------------------------------------------
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/doc/api/
+**/ios/Flutter/.last_build_id
+frontend/build/
+frontend/coverage/
+lcov.info
+app.*.symbols
+app.*.map.json
+
+# Android / Gradle / Native Builds
+.gradle/
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/linux/flutter/ephemeral/
+
+# ------------------------------------------------------------------------------
+# IDEs, Editors & OS Files
+# ------------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.log

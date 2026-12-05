@@ -1,0 +1,38 @@
+[project]
+name = "mediassist-backend"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "arabic-reshaper>=3.1.0",
+    "edge-tts>=7.3.1",
+    "fastapi>=0.163.0",
+    "faster-whisper>=1.2.1",
+    "gtts>=2.5.4",
+    "httpx>=0.28.1",
+    "pydantic>=2.14.3",
+    "pyjwt>=2.15.1",
+    "pytest>=9.2.0",
+    "python-bidi>=0.6.12",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "pytest-cov>=7.1.0",
+    "radon>=6.0.1",
+    "ruff>=0.17.5",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "SIM", "C90", "I", "UP", "BLE", "FURB", "RUF"]
+ignore = ["RUF001"]  # Arabic letters in string literals alongside ASCII numbers trigger false positives
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
