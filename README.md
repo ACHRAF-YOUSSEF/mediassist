@@ -152,6 +152,68 @@ The root [sonar-project.properties](sonar-project.properties) configures `medias
 
 ---
 
+## Contributing
+
+Contributions to **MediAssist** are welcome across the FastAPI backend, medical safety guardrails, Tunisian Derja/Arabizi language layer, and Flutter client.
+
+### 1. Fork & Clone
+
+1. Fork the repository on GitHub (or request collaborator access).
+2. Clone your fork and configure the upstream remote:
+   ```bash
+   git clone https://github.com/<your-username>/mediassist.git
+   cd mediassist
+   git remote add upstream https://github.com/<upstream-org>/mediassist.git
+   ```
+
+### 2. Create a Feature Branch
+
+Always sync with `main` before creating a new branch:
+
+```bash
+git checkout main
+git pull upstream main
+git checkout -b <type>/<short-description>
+```
+
+Use clear branch prefixes:
+- `feat/` — New features (e.g., `feat/derja-symptom-glossary`, `feat/flutter-offline-cache`)
+- `fix/` — Bug fixes (e.g., `fix/sse-stream-timeout`)
+- `guardrails/` — Safety prompt or input/output validation updates
+- `docs/` — Documentation updates
+- `test/` — Unit, widget, or integration tests
+
+### 3. Code & Commit Guidelines
+
+- **Commit style:** Follow [Conventional Commits](https://www.conventionalcommits.org/):
+  - `feat(backend): add Arabizi respiratory symptom mappings`
+  - `fix(frontend): resolve dark theme contrast on diagnosis cards`
+  - `test(guardrails): add emergency red-flag trigger test cases`
+- **Secrets & Local State:** Never commit `.env` files with real secrets, SQLite database files (`*.db`), GGUF model weights, or coverage artifacts.
+- **Safety & Accessibility:**
+  - Any changes to `backend/guardrails.py` or `backend/lang_layer.py` must preserve emergency escalation behavior and medical disclaimer enforcement.
+  - Any UI changes in `frontend/lib/` must pass the automated WCAG contrast and accessibility checks in `frontend/test/widget_test.dart`.
+
+### 4. Pre-Pull Request Checklist
+
+Before opening a Pull Request, verify that all checks pass locally:
+
+1. **Backend:** `ruff check .`, `bandit` security scan, and `pytest test_backend.py` pass with no errors.
+2. **Frontend:** `flutter analyze --fatal-infos` and `flutter test` pass with zero warnings or infos.
+3. **Tests:** New functionality or bug fixes include corresponding tests in `backend/test_backend.py` or `frontend/test/`.
+
+### 5. Submit a Pull Request
+
+Push your branch and open a Pull Request against `main`:
+
+```bash
+git push -u origin <type>/<short-description>
+```
+
+Include a concise summary of the changes, linked issues (if any), and screenshots or API response examples for UI/endpoint updates.
+
+---
+
 ## Medical Safety & Disclaimer
 
 > **Important:** MediAssist is a **clinical decision-support prototype**, **not** a substitute for professional medical diagnosis or emergency care. Always consult a qualified physician. In case of a medical emergency (such as chest pain with shortness of breath, stroke symptoms, severe bleeding, loss of consciousness, or self-harm risk), **call SAMU `190` (Tunisia) or your local emergency number immediately**.
