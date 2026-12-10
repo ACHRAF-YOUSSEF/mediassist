@@ -216,4 +216,4 @@ Include a concise summary of the changes, linked issues (if any), and screenshot
 
 ## Medical Safety & Disclaimer
 
-> **Important:** MediAssist is a **clinical decision-support prototype**, **not** a substitute for professional medical diagnosis or emergency care. Always consult a qualified physician. In case of a medical emergency (such as chest pain with shortness of breath, stroke symptoms, severe bleeding, loss of consciousness, or self-harm risk), **call SAMU `190` (Tunisia) or your local emergency number immediately**.
+> **Important: ** MediAssist is a **clinical decision-support prototype**, **not** a substitute for professional medical diagnosis or emergency care. Always consult a qualified physician. In case of a medical emergency (such as chest pain with shortness of breath, stroke symptoms, severe bleeding, loss of consciousness, or self-harm risk), **call SAMU `190` (Tunisia) or your local emergency number immediately**.
